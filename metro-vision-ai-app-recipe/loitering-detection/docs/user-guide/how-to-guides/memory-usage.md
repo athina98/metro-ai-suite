@@ -1,9 +1,11 @@
 # Memory Usage
 
-This document presents the memory consumption of the Loitering Detection application with
-inference running on the CPU, GPU, and NPU. Each device was evaluated in a single run, and memory
-was sampled every 2 seconds using `top` and `docker stats`, together with the device telemetry
-tools (`qmassa` for the GPU and `npu-monitor-tool` for the NPU).
+This document characterizes the memory consumption of the Loitering Detection application when
+inference is executed on the CPU, GPU, or NPU.
+
+Each device was evaluated in a single run. System and container memory were sampled every
+2 seconds using `top` and `docker stats`, and device-level memory was collected with `qmassa` for
+the GPU and `npu-monitor-tool` for the NPU.
 
 ## Test Configuration
 
@@ -14,34 +16,37 @@ tools (`qmassa` for the GPU and `npu-monitor-tool` for the NPU).
 | Swap | Disabled (0 B) |
 | Inference devices | CPU, GPU, NPU (one run per device) |
 
-System memory is the `used` memory reported by `top` and is expressed in GiB. Container and device
-memory are expressed in MiB. The difference is calculated as the peak value minus the value at the
-start of the run, using unrounded measurements. Swap was disabled; therefore, no swap was used in
-any run.
+### Measurement Methodology
+
+- **System memory** is the `used` memory reported by `top`, expressed in GB.
+- **Container and device memory** are expressed in MB.
+- **Difference** is the peak value minus the value at the start of the run, calculated from
+  unrounded measurements.
+- **Swap** was disabled for all runs; therefore, no swap was used.
 
 ## CPU
 
 This section presents the memory consumption observed during a single run with inference executed
-on the CPU, including system-level and per-container memory.
+on the CPU, covering system-level and per-container memory.
 
 System memory:
 
 ![CPU system memory](../_assets/memory-usage/cpu_top_memory.png)
 
-Container memory (Docker stats output):
+Container memory (Docker stats):
 
 ![CPU container memory](../_assets/memory-usage/cpu_docker_memory.png)
 
 ### Observations
 
-- System memory increased from 9.28 GiB at the start of the run to a peak of 10.77 GiB, an
-  increase of 1.48 GiB.
-- `dlstreamer-pipeline-server` is the largest consumer. Its memory increased by 713.5 MiB, from
-  102.1 MiB to a peak of 815.6 MiB, accounting for nearly half of the system-level increase.
-- `metrics-manager` (+155.0 MiB) and `grafana` (+88.0 MiB) have the next largest increases. All
-  other containers increased by less than 35 MiB.
+- System memory increased from 9.28 GB at the start of the run to a peak of 10.77 GB, an
+  increase of 1.48 GB.
+- `dlstreamer-pipeline-server` is the largest consumer. Its memory increased by 713.5 MB, from
+  102.1 MB to a peak of 815.6 MB, accounting for nearly half of the system-level increase.
+- `metrics-manager` (+155.0 MB) and `grafana` (+88.0 MB) show the next largest increases. All
+  other containers increased by less than 35 MB.
 
-### Container Memory (MiB)
+### Container Memory (MB)
 
 | Container | Start | Peak | Difference (Peak − Start) |
 |---|---|---|---|
@@ -59,32 +64,33 @@ Container memory (Docker stats output):
 ## GPU
 
 This section presents the memory consumption observed during a single run with inference executed
-on the integrated GPU, including system-level, per-container, and GPU memory. The integrated GPU
-has no dedicated video memory (VRAM) and uses system memory, which `qmassa` reports as SMEM.
+on the integrated GPU, covering system-level, per-container, and GPU memory. The integrated GPU
+has no dedicated video memory (VRAM) and uses system memory, which `qmassa` reports as shared
+memory (SMEM).
 
 System memory:
 
 ![GPU system memory](../_assets/memory-usage/gpu_top_memory.png)
 
-Container memory (Docker stats output):
+Container memory (Docker stats):
 
 ![GPU container memory](../_assets/memory-usage/gpu_docker_memory.png)
 
-GPU memory (qmassa output, SMEM):
+GPU memory (`qmassa`, SMEM):
 
 ![GPU memory](../_assets/memory-usage/gpu_device_memory.png)
 
 ### Observations
 
-- System memory increased from 7.78 GiB at the start of the run to a peak of 8.72 GiB, an
-  increase of 0.95 GiB.
-- GPU memory (SMEM) increased from 538.9 MiB to a peak of 1,067.4 MiB (+528.5 MiB). As SMEM is
-  part of system memory, this increase is included in the system-level figures.
-- `dlstreamer-pipeline-server` is the largest container. Its memory increased by 336.6 MiB, from
-  102.5 MiB to a peak of 439.1 MiB.
-- `metrics-manager` (+153.1 MiB) and `grafana` (+87.2 MiB) have the next largest increases.
+- System memory increased from 7.78 GB at the start of the run to a peak of 8.72 GB, an
+  increase of 0.95 GB.
+- GPU memory (SMEM) increased from 538.9 MB to a peak of 1,067.4 MB (+528.5 MB). Because SMEM is
+  part of system memory, this increase is already reflected in the system-level figures.
+- `dlstreamer-pipeline-server` is the largest container. Its memory increased by 336.6 MB, from
+  102.5 MB to a peak of 439.1 MB.
+- `metrics-manager` (+153.1 MB) and `grafana` (+87.2 MB) show the next largest increases.
 
-### Container Memory (MiB)
+### Container Memory (MB)
 
 | Container | Start | Peak | Difference (Peak − Start) |
 |---|---|---|---|
@@ -102,31 +108,31 @@ GPU memory (qmassa output, SMEM):
 ## NPU
 
 This section presents the memory consumption observed during a single run with inference executed
-on the NPU, including system-level, per-container, and NPU memory.
+on the NPU, covering system-level, per-container, and NPU memory.
 
 System memory:
 
 ![NPU system memory](../_assets/memory-usage/npu_top_memory.png)
 
-Container memory (Docker stats output):
+Container memory (Docker stats):
 
 ![NPU container memory](../_assets/memory-usage/npu_docker_memory.png)
 
-NPU memory (npu-monitor-tool output):
+NPU memory (`npu-monitor-tool`):
 
 ![NPU memory](../_assets/memory-usage/npu_device_memory.png)
 
 ### Observations
 
-- System memory increased from 7.83 GiB at the start of the run to a peak of 8.70 GiB, an
-  increase of 0.87 GiB.
-- NPU memory increased from 65.5 MiB to a peak of 105.4 MiB (+39.9 MiB).
-- `dlstreamer-pipeline-server` is the largest container. Its memory increased by 247.1 MiB, from
-  102.5 MiB to a peak of 349.6 MiB, the smallest increase for this container across the three
+- System memory increased from 7.83 GB at the start of the run to a peak of 8.70 GB, an
+  increase of 0.87 GB.
+- NPU memory increased from 65.5 MB to a peak of 105.4 MB (+39.9 MB).
+- `dlstreamer-pipeline-server` is the largest container. Its memory increased by 247.1 MB, from
+  102.5 MB to a peak of 349.6 MB, the smallest increase for this container across the three
   devices.
-- `metrics-manager` (+152.1 MiB) and `grafana` (+71.5 MiB) have the next largest increases.
+- `metrics-manager` (+152.1 MB) and `grafana` (+71.5 MB) show the next largest increases.
 
-### Container Memory (MiB)
+### Container Memory (MB)
 
 | Container | Start | Peak | Difference (Peak − Start) |
 |---|---|---|---|
