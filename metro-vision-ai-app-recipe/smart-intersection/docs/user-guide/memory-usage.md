@@ -28,7 +28,7 @@ sampled every 2 seconds using `top` and `docker stats`, and device-level memory 
 ## CPU
 
 This section presents the memory consumption observed during a single run with inference executed
-on the CPU, covering system-level and per-container memory.
+on the CPU, covering system-level and per-container memory together with CPU telemetry.
 
 System memory:
 
@@ -37,6 +37,10 @@ System memory:
 Container memory (Docker stats):
 
 ![CPU container memory](./_assets/memory-usage/cpu_docker_memory.png)
+
+CPU telemetry (Grafana):
+
+![CPU performance](./_assets/memory-usage/cpu_performance.png)
 
 ### Observations
 
@@ -65,7 +69,7 @@ Container memory (Docker stats):
 ## GPU
 
 This section presents the memory consumption observed during a single run with inference executed
-on the integrated GPU, covering system-level, per-container, and GPU memory. The integrated GPU
+on the integrated GPU, covering system-level, per-container, and GPU memory together with GPU telemetry. The integrated GPU
 has no dedicated video memory (VRAM) and uses system memory, which `qmassa` reports as shared
 memory (SMEM).
 
@@ -80,6 +84,10 @@ Container memory (Docker stats):
 GPU memory (`qmassa`, SMEM):
 
 ![GPU memory](./_assets/memory-usage/gpu_device_memory.png)
+
+GPU telemetry (Grafana):
+
+![GPU performance](./_assets/memory-usage/gpu_performance.png)
 
 ### Observations
 
@@ -110,7 +118,7 @@ GPU memory (`qmassa`, SMEM):
 ## NPU
 
 This section presents the memory consumption observed during a single run with inference executed
-on the NPU, covering system-level, per-container, and NPU memory.
+on the NPU, covering system-level, per-container, and NPU memory together with NPU telemetry.
 
 System memory:
 
@@ -123,6 +131,10 @@ Container memory (Docker stats):
 NPU memory (`npu-monitor-tool`):
 
 ![NPU memory](./_assets/memory-usage/npu_device_memory.png)
+
+NPU telemetry (Grafana):
+
+![NPU performance](./_assets/memory-usage/npu_performance.png)
 
 ### Observations
 
