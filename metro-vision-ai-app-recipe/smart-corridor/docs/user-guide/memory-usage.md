@@ -4,7 +4,7 @@ This document characterizes the memory consumption of the Smart Corridor applica
 with SceneScape, during a single long-running session with the CPU, GPU, and NPU monitored
 together.
 
-The run lasted about 1 hour. System and container memory were sampled using `top` and
+The memory usage was captured in a single run of 1 hour. System and container memory were sampled using `top` and
 `docker stats`, and device-level memory was collected with `qmassa` for the GPU and
 `npu-monitor-tool` for the NPU.
 
@@ -21,7 +21,7 @@ The run lasted about 1 hour. System and container memory were sampled using `top
 ### Measurement Methodology
 
 - **System memory** is the `used` memory reported by `top`.
-- **Container and device memory** are expressed in MiB, as plotted in the graphs. Values are
+- **Container and device memory** are expressed in MB, as plotted in the graphs. Values are
   read from the graphs and are approximate.
 - **Swap** was disabled; therefore, no swap was used.
 
@@ -34,7 +34,7 @@ System memory (`top`):
 ### Observations
 
 - Used memory rose from about 9.5 GB at the start of the run to about 15 GB within the first
-  5 minutes, then remained stable, with a peak of 15,639 MiB.
+  5 minutes, then remained stable, with a peak of 15,639 MB.
 - Buffer/cache memory stayed between about 42 GB and 43 GB and grew only slightly during the
   run.
 - No sustained growth in used memory was observed over the hour.
@@ -47,15 +47,15 @@ Container memory (Docker stats):
 
 ### Observations
 
-- Total container memory rose to about 10 GiB within the first 2 minutes and then increased
-  slowly, reaching a peak of 11,015 MiB. Brief dips in the total reflect momentary sampling
+- Total container memory rose to about 10 GB within the first 2 minutes and then increased
+  slowly, reaching a peak of 11,015 MB. Brief dips in the total reflect momentary sampling
   gaps rather than memory release.
-- `dlstreamer-pipeline-server` is by far the largest consumer. It reached about 3.6 GiB within
-  the first minutes and grew slowly to a peak of 3,749 MiB.
-- SceneScape `web` (595 MiB peak), `scene` (293 MiB), and `analytics` (217 MiB) are the next
-  largest, together with `node-red` (250 MiB) and `metrics-manager` (182 MiB).
+- `dlstreamer-pipeline-server` is by far the largest consumer. It reached about 3.6 GB within
+  the first minutes and grew slowly to a peak of 3,749 MB.
+- SceneScape `web` (595 MB peak), `scene` (293 MB), and `analytics` (217 MB) are the next
+  largest, together with `node-red` (250 MB) and `metrics-manager` (182 MB).
 
-### Container Peak Memory (MiB)
+### Container Peak Memory (MB)
 
 | Container | Peak |
 |---|---|
@@ -102,8 +102,8 @@ GPU telemetry (Grafana):
 
 ### Observations
 
-- GPU memory (SMEM) increased from about 500 MiB to about 1.26 GiB within the first minute and
-  stayed near 1.3 GiB for the rest of the run, with a peak of 1,354 MiB.
+- GPU memory (SMEM) increased from about 500 MB to about 1.26 GB within the first minute and
+  stayed near 1.3 GB for the rest of the run, with a peak of 1,354 MB.
 - Because SMEM is part of system memory, this usage is already included in the system-level
   figures.
 
@@ -119,5 +119,5 @@ NPU telemetry (Grafana):
 
 ### Observations
 
-- NPU memory increased from about 65 MiB to a peak of 114 MiB within the first 20 seconds and
+- NPU memory increased from about 65 MB to a peak of 114 MB within the first 20 seconds and
   remained constant for the rest of the run.
