@@ -3,7 +3,7 @@
 This document characterizes the memory consumption of the Smart Tolling application when inference
 is executed on the CPU, GPU, and NPU in a single run.
 
-The run lasted 1 hour. System and container memory were sampled every 2 seconds using `top` and
+Memory usage was evaluated in a single 1-hour run. System and container memory were sampled every 2 seconds using `top` and
 `docker stats`. Device-level memory was sampled with `qmassa` for the GPU and
 `npu-monitor-tool` for the NPU.
 
