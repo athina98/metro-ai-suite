@@ -167,8 +167,7 @@ NPU telemetry (Grafana):
 
 This section presents the memory consumption of the Smart Parking application deployed with
 SceneScape, with a single run per inference device. SceneScape introduces the `web`, `scene`,
-`analytics`, `influxdb2`, and `pgserver` containers. Container names in this section omit the
-`metro-vision-ai-app-recipe-` prefix and the `-1` suffix. The test configuration and measurement
+`analytics`, `influxdb2`, and `pgserver` containers. The test configuration and measurement
 methodology are the same as described in [Test Configuration](#test-configuration).
 
 ### CPU
