@@ -4,7 +4,7 @@ This document characterizes the memory consumption of the Smart Corridor applica
 with SceneScape, during a single long-running session with the CPU, GPU, and NPU monitored
 together.
 
-The memory usage was captured in a single run of 1 hour. System and container memory were sampled using `top` and
+Memory usage was evaluated in a single 1-hour run. System and container memory were sampled using `top` and
 `docker stats`, and device-level memory was collected with `qmassa` for the GPU and
 `npu-monitor-tool` for the NPU.
 
